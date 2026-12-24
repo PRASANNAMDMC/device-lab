@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Device Lab</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='4' y='1' width='8' height='14' rx='2' fill='%231f4fd8'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Device Lab</h1>
+  <form id="form">
+    <label for="url">Website address</label>
+    <div class="go"><input id="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="example.com or localhost:8110" required><button id="run">Test site</button></div>
+  </form>
+</header>
+<main>
+  <section id="choose" aria-label="Choose what to test">
+    <h2>Devices <span id="count"></span></h2>
+    <div id="presets" class="row"></div>
+    <div id="devices"></div>
+    <h2>Browsers</h2>
+    <div id="browsers"></div>
+    <h2>Conditions</h2>
+    <div id="opts">
+      <label><input type="checkbox" name="landscape"> Turn phones and tablets sideways</label>
+      <label><input type="checkbox" name="dark"> Dark mode</label>
+      <label><input type="checkbox" name="slow"> Slow 4G (Chrome-type browsers only)</label>
+      <label><input type="checkbox" name="full"> Full-page pictures, with a line where each screen ends</label>
+    </div>
+  </section>
+  <section id="results" aria-label="Results">
+    <div class="bar"><h2 id="heading">Results</h2><select id="history" aria-label="Earlier tests" hidden></select></div>
+    <p id="status" role="status">Enter an address, choose devices, then press Test site. To click around yourself, press Open next to a device.</p>
+    <progress id="progress" hidden></progress>
+    <div id="filters" class="row" hidden></div>
+    <div id="grid"></div>
+  </section>
+</main>
+<dialog id="viewer"><button id="close">Close</button><h2></h2><div id="big"></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>

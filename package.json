@@ -1,0 +1,19 @@
+{
+  "name": "device-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Test any website on 35 phone, tablet and desktop profiles in Chromium, Firefox and WebKit, with short reports made for AI coding assistants",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "playwright install chromium firefox webkit",
+    "start": "node server.js",
+    "test": "node test/selftest.js"
+  },
+  "dependencies": {
+    "playwright": "^1.66.1"
+  }
+}
