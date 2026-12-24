@@ -123,6 +123,13 @@ function markScreens(h) {
   }
 }
 
+/** A file that was blocked or never got an answer. Files the page itself stopped loading are normal, so they do not count. */
+export function deadFile(request) {
+  const why = request.failure()?.errorText ?? '';
+  if (request.resourceType() === 'document' || !/^https?:/.test(request.url()) || /abort|cancel/i.test(why)) return null;
+  return `blocked or no answer: ${request.url().slice(0, 140)}`;
+}
+
 async function testOne(browser, target, url, o, dir, compare) {
   const { device, p } = target, started = Date.now();
   const res = { id: target.id, device: device.id, deviceName: device.name, group: device.group, browser: target.browser.name, engine: p.engine, issues: [] };
@@ -134,6 +141,7 @@ async function testOne(browser, target, url, o, dir, compare) {
     const page = await ctx.newPage();
     page.on('pageerror', e => errors.add(String(e.message).split('\n')[0].slice(0, 200)));
     page.on('response', r => { if (r.status() >= 400 && r.request().resourceType() !== 'document') failed.add(`${r.status()} ${r.url().slice(0, 140)}`); });
+    page.on('requestfailed', r => { const f = deadFile(r); if (f) failed.add(f); });
     await slowDown(page, p, o);
     const t = Date.now();
     const reply = await page.goto(url.href, { waitUntil: 'load', timeout: 45_000 });
